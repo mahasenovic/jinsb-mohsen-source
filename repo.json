@@ -5,13 +5,13 @@
   {
    "id": "com.34306.duobar",
    "name": "DuoBar (Mr Mohsen)",
-   "version": "2.0-beta.1-mohsen2",
+   "version": "2.0-beta.1-mohsen3",
    "author": "34306 (Mr Mohsen edition)",
-   "description": "iPhone Duo 3-in-1 circular battery, Wi-Fi, cellular, and airplane mode indicator. Mr Mohsen edition: accent colors, background, opacity, ring thickness, charging bolt, optional Wi-Fi/cellular dots, percent sign/size, low-battery threshold, wider offset range.",
+   "description": "iPhone Duo exact 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi centre, four cellular dots in the bottom gap, airplane mode, compact 5G/LTE label when Wi-Fi is off, Personal Hotspot indicator, charging/low-power/low-battery colours. Mr Mohsen edition adds Duo-style animation (spring fold-in entrance, animated battery arc, fading Wi-Fi bands and cellular dots, charging pulse) plus optional colours/background and wider offset range. Defaults match the Duo original.",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen2.json",
-   "sha256": "f35384956bf6df98906a36be149653a44517b6e2f554c7985f50ead402197efe"
+   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen3.json",
+   "sha256": "9e0f4c3af5fef8255034c10ab540775f22f8cb804995be917aca8db5103fd41c"
   },
   {
    "id": "com.mrmohsen.xgestures",
