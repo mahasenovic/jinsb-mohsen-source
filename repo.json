@@ -16,13 +16,12 @@
   {
    "id": "com.mrmohsen.xgestures",
    "name": "XGestures (Mr Mohsen)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "author": "Mr Mohsen",
    "description": "Experimental iPhone X gestures for iPhone SE 2020: swipe up from bottom for Home, swipe up and hold for App Switcher, swipe down from top for Control Center. Idea inspired by HomeGesture (GPL-3.0), own code. Untested: may conflict with the stock bottom swipe.",
    "section": "Gestures",
-   "only": "bar",
-   "file": "packages/com.mrmohsen.xgestures-0.1.0.json",
-   "sha256": "4a0168765a844e6ad2186a311b28a5cddef7d80021da4d4f326fd1f2e9fb988f"
+   "file": "packages/com.mrmohsen.xgestures-0.1.1.json",
+   "sha256": "741a271169de28e7e6f8378c7dc15786f12956e5430f41deb95cbc717eeb7dd2"
   }
  ]
 }
