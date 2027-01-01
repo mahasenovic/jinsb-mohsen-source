@@ -1,6 +1,6 @@
 {
  "name": "Mr Mohsen jinsb Source",
- "description": "DuoBar with wider horizontal offset for iPhone SE 2020",
+ "description": "DuoBar and XGestures for iPhone SE 2020 by Mr Mohsen",
  "packages": [
   {
    "id": "com.34306.duobar",
@@ -16,12 +16,12 @@
   {
    "id": "com.mrmohsen.xgestures",
    "name": "XGestures (Mr Mohsen)",
-   "version": "0.1.1",
+   "version": "0.2.0",
    "author": "Mr Mohsen",
-   "description": "Experimental iPhone X gestures for iPhone SE 2020: swipe up from bottom for Home, swipe up and hold for App Switcher, swipe down from top for Control Center. Idea inspired by HomeGesture (GPL-3.0), own code. Untested: may conflict with the stock bottom swipe.",
+   "description": "Complete iPhone X gestures for iPhone SE 2020: swipe up from bottom for Home, swipe up and hold for App Switcher, swipe down from the top (status bar) for Control Center — not from the bottom — optional iPhone X style notifications, home bar indicator, and blocking the stock bottom-swipe Control Center. Idea inspired by HomeGesture (GPL-3.0), own code. Experimental/untested on iOS 27.2.1: actions are simulated, no native iPhone X animation.",
    "section": "Gestures",
-   "file": "packages/com.mrmohsen.xgestures-0.1.1.json",
-   "sha256": "741a271169de28e7e6f8378c7dc15786f12956e5430f41deb95cbc717eeb7dd2"
+   "file": "packages/com.mrmohsen.xgestures-0.2.0.json",
+   "sha256": "71bd85fc64697714b1f4c94f71aed43d5761778efc92571e896c1cb7411012bc"
   }
  ]
 }
