@@ -16,12 +16,12 @@
   {
    "id": "com.mrmohsen.xgestures",
    "name": "XGestures (Mr Mohsen)",
-   "version": "0.2.4",
+   "version": "0.2.5",
    "author": "Mr Mohsen",
-   "description": "iPhone X gestures for iPhone SE 2020: swipe up bottom Home, up+hold App Switcher, swipe down from top/status bar Control Center, swipe from left/right edge or sideways along bottom for App Switcher. 0.2.4: top=CC by default (old saved top mode ignored), bottom stock CC blocked in a narrow window, one recognizer, diagnostic log. HomeGesture/Little16 native homeButtonType spoof needs launch-time injection and cannot be recreated via jinsb; action emulation only. Experimental iOS 27.2.1.",
+   "description": "iPhone X gestures for iPhone SE 2020: swipe up bottom Home, up+hold App Switcher, swipe down from top/status bar Control Center, swipe from side edge or along bottom for App Switcher. 0.2.5: Control Center taken directly from the window scene (log showed context/sharedInstance routes dead on iOS 27), live CC/UI instances captured from stock presentation hooks, Home via simulate press, switcher via double simulate. Action emulation only. Experimental iOS 27.2.1.",
    "section": "Gestures",
-   "file": "packages/com.mrmohsen.xgestures-0.2.4.json",
-   "sha256": "fbf1ff0f1175a13e6141f1d24497ed8bf13e33e4e7582299746b84b6388e6fbe"
+   "file": "packages/com.mrmohsen.xgestures-0.2.5.json",
+   "sha256": "53eef465b8f8062f11e612d1229b49e1cfdc4d07306119cbaca75c9225bf891a"
   }
  ]
 }
