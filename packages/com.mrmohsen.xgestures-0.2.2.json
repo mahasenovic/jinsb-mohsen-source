@@ -1,0 +1,78 @@
+{
+ "id": "com.mrmohsen.xgestures",
+ "name": "XGestures (Mr Mohsen)",
+ "version": "0.2.2",
+ "author": "Mr Mohsen",
+ "description": "iPhone X gestures for iPhone SE 2020: swipe up bottom Home, up+hold App Switcher, swipe down top/status bar Control Center (iPhone X style optional), swipe sideways along bottom edge to switch apps. Mechanism reviewed against HomeGesture/Poseidon (GPL-3.0, own code; native homeButtonType spoof not used as jinsb injects after SpringBoard start). Experimental on iOS 27.2.1.",
+ "section": "Gestures",
+ "prefs": [
+  {
+   "key": "home",
+   "title": "Swipe up from bottom: Home",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "switcher",
+   "title": "Swipe up and hold: App Switcher",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "cc",
+   "title": "Swipe down from top: Control Center",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "topMode",
+   "title": "Top swipe",
+   "kind": "choice",
+   "options": [
+    "Control Center",
+    "iPhone X style"
+   ],
+   "default": "Control Center"
+  },
+  {
+   "key": "notifications",
+   "title": "iPhone X style: left/center top = Notifications",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "allowBottomCC",
+   "title": "Allow stock bottom-swipe Control Center",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "homeBar",
+   "title": "Show home bar",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "barOpacity",
+   "title": "Home bar opacity (%)",
+   "kind": "slider",
+   "min": 20,
+   "max": 100,
+   "step": 5,
+   "default": 85
+  },
+  {
+   "key": "haptics",
+   "title": "Haptic on App Switcher hold",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "side",
+   "title": "Swipe sideways along bottom: switch app",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "\n// XGestures 0.2.2 by Mr Mohsen. Reviewed HomeGesture/Poseidon mechanism:\n// they spoof BSPlatform homeButtonType at SpringBoard launch (native fluid\n// gestures). jinsb injects after launch, so that is unsafe/unreliable here;\n// own edge-pan implementation instead, firing during movement (not on end).\nconst app=()=>cls(\"UIApplication\").sharedApplication();\nconst safe=(w,f)=>{try{return f()}catch(e){log(\"XGestures \"+w+\": \"+e)}};\nconst has=(o,s)=>!!o&&!!o.call(\"respondsToSelector:\",s);\nlet enabled=true,target=null,recognizers=[],barWin=null,barView=null;\nlet st={},lastAct=0,lastBottom=0,allowCCUntil=0;\nfunction act(key,fn){const n=Date.now();if(n-lastAct<450)return;lastAct=n;log(\"XGestures: \"+key);safe(key,fn);}\nfunction haptic(){if(pref(\"haptics\")===false)return;safe(\"haptic\",()=>{const g=cls(\"UIImpactFeedbackGenerator\").alloc().initWithStyle_(1);g.prepare();g.impactOccurred();});}\nfunction homePress(){act(\"home\",()=>{const C=cls(\"SBUIController\"),c=C&&C.sharedInstance&&C.sharedInstance();\n if(has(c,\"clickedMenuButton\")){c.clickedMenuButton();return;}\n if(has(c,\"handleHomeButtonSinglePressUp\")){c.handleHomeButtonSinglePressUp();return;}\n const a=app();if(has(a,\"_simulateHomeButtonPress\"))a._simulateHomeButtonPress();\n else if(has(a,\"_simulateHomeButtonPressWithCompletion:\"))a._simulateHomeButtonPressWithCompletion_(null);});}\nfunction switcher(){act(\"switcher\",()=>{const C=cls(\"SBUIController\"),c=C&&C.sharedInstance&&C.sharedInstance();\n if(has(c,\"handleHomeButtonDoublePress\"))c.handleHomeButtonDoublePress();\n else if(has(c,\"clickedMenuButton\")){c.clickedMenuButton();after(0.18,()=>safe(\"sw2\",()=>c.clickedMenuButton()));}});}\nfunction sideSwitch(dir){act(\"side \"+dir,()=>{const C=cls(\"SBUIController\"),c=C&&C.sharedInstance&&C.sharedInstance();\n // Best-effort fluid switcher entry; falls back to app switcher.\n if(has(c,\"handleHomeButtonDoublePress\"))c.handleHomeButtonDoublePress();\n else if(has(c,\"clickedMenuButton\")){c.clickedMenuButton();after(0.18,()=>safe(\"side2\",()=>c.clickedMenuButton()));}});}\nfunction ccC(){let c=null;const C=cls(\"SBControlCenterController\");\n const tries=[[\"cc1\",()=>C.sharedInstanceIfExists()],[\"cc2\",()=>C.sharedInstance()],\n  [\"cc3\",()=>C.call(\"_sharedInstanceCreatingIfNeeded:\",true)],\n  [\"cc4\",()=>app().windowSceneManager().activeDisplayWindowScene().context().controlCenterController()],\n  [\"cc5\",()=>app().windowSceneManager().embeddedDisplayWindowScene().context().controlCenterController()],\n  [\"cc6\",()=>cls(\"SBUIController\").sharedInstance().controlCenterController()]];\n for(const [w,f] of tries){if(c)break;c=safe(w,f);}log(\"XGestures: ccC=\"+(c?\"ok\":\"nil\"));return c;}\nfunction controlCenter(){allowCCUntil=Date.now()+2500;act(\"control center\",()=>{const c=ccC();\n if(has(c,\"presentAnimated:completion:\"))c.presentAnimated_completion_(true,null);\n else if(has(c,\"presentAnimated:\"))c.presentAnimated_(true);\n else if(has(c,\"_presentWithDuration:completion:\"))c.call(\"_presentWithDuration:completion:\",0.35,null);\n // Fallback: ask SBUIController to run its own show-CC gesture handler\n // (allowCCUntil lets our inhibitor hooks pass it through).\n const shown=c&&has(c,\"isPresented\")&&c.isPresented();\n if(!shown){const u=safe(\"ccUI\",()=>cls(\"SBUIController\").sharedInstance());\n  if(has(u,\"_showControlCenterGestureBeganWithLocation:\"))u.call(\"_showControlCenterGestureBeganWithLocation:\",[200,0]);\n  else if(has(u,\"handleShowControlCenterSystemGesture:\"))u.handleShowControlCenterSystemGesture_(null);\n  else log(\"XGestures: CC selector missing\");}});}\nfunction notifications(){act(\"notifications\",()=>{let c=null;const C=cls(\"SBNotificationCenterController\");\n if(C&&C.sharedInstance)c=safe(\"nc1\",()=>C.sharedInstance());\n if(!c)safe(\"nc2\",()=>{const x=app().windowSceneManager().activeDisplayWindowScene().context();if(has(x,\"notificationCenterController\"))c=x.notificationCenterController();});\n if(has(c,\"presentAnimated:completion:\"))c.presentAnimated_completion_(true,null);\n else if(has(c,\"presentAnimated:\"))c.presentAnimated_(true);\n else{const m=safe(\"nc3\",()=>cls(\"SBCoverSheetPresentationManager\").sharedInstance());\n  if(has(m,\"presentCoverSheetAnimated:completion:\"))m.presentCoverSheetAnimated_completion_(true,null);\n  else if(has(m,\"presentCoverSheetAnimated:withCompletion:\"))m.call(\"presentCoverSheetAnimated:withCompletion:\",true,null);\n  else{log(\"XGestures: NC missing, CC instead\");lastAct=0;controlCenter();}}});}\nfunction topAction(x){const W=Number(device.width)||375;\n if((pref(\"topMode\")||\"Control Center\")===\"iPhone X style\"&&x<W*0.66&&pref(\"notifications\")!==false)notifications();else controlCenter();}\nfunction ccBlocked(){return enabled&&pref(\"allowBottomCC\")!==true&&Date.now()>allowCCUntil;}\nsafe(\"hooks\",()=>{\n // Inhibit stock CC at its gesture entry points (pattern from jailbreak\n // CC-inhibitor tweaks), not only at presentation: bottom swipe then\n // cannot open CC at all; our top swipe sets allowCCUntil first.\n hook(\"SBUIController\",\"_showControlCenterGestureBeganWithLocation:\",(s,orig,a)=>{if(ccBlocked()){log(\"XGestures: blocked stock CC gesture\");return;}orig(a);});\n hook(\"SBUIController\",\"handleShowControlCenterSystemGesture:\",(s,orig,a)=>{if(ccBlocked())return;orig(a);});\n hook(\"SBControlCenterController\",\"presentAnimated:completion:\",(s,orig,a,b)=>{if(ccBlocked())return;orig(a,b);});\n hook(\"SBControlCenterController\",\"presentAnimated:\",(s,orig,a)=>{if(ccBlocked())return;orig(a);});});\nconst Target=newClass(\"JinsbXGesturesTarget\",\"UIView\",{\n \"xg_pan:\":[\"v24@0:8@16\",(self,orig,g)=>safe(\"pan\",()=>{\n  const name=String(g.name()||\"\"),state=Number(g.state()),v=g.view();\n  const p=g.locationInView_(v),tr=g.translationInView_(v);\n  let s=st[name];\n  if(state===1||!s){s=st[name]={x:p[0],y:p[1],fired:false,mark:0,move:Date.now(),ty:0};if(name===\"xgBottom\")lastBottom=Date.now();}\n  if(state===2&&!s.fired){\n   if(name===\"xgBottom\"){lastBottom=Date.now();\n    if(Math.abs(tr[0])>45&&Math.abs(tr[0])>Math.abs(tr[1])*1.1&&pref(\"side\")!==false){s.fired=true;haptic();sideSwitch(tr[0]>0?\"right\":\"left\");}\n    else if(tr[1]<-60&&pref(\"switcher\")!==false){if(Math.abs(tr[1]-s.ty)>3){s.move=Date.now();s.ty=tr[1];}\n     const m=++s.mark;after(0.35,()=>{const cur=st[name];if(cur===s&&!s.fired&&m===s.mark&&Date.now()-s.move>=280){s.fired=true;haptic();switcher();}});}\n    else if(tr[1]<-38&&pref(\"home\")!==false){/* wait for end/hold */}\n   }\n   if(name.startsWith(\"xgTop\")&&pref(\"cc\")!==false&&tr[1]>26){s.fired=true;topAction(s.x);}\n   if((name===\"xgLeft\"||name===\"xgRight\")&&pref(\"side\")!==false&&Math.abs(tr[0])>40){s.fired=true;haptic();sideSwitch(name===\"xgLeft\"?\"right\":\"left\");}\n  }\n  if(state===3){const was=s.fired;delete st[name];\n   if(!was&&name===\"xgBottom\"&&pref(\"home\")!==false&&tr[1]<-35)homePress();\n   if(!was&&name.startsWith(\"xgTop\")&&pref(\"cc\")!==false&&tr[1]>20)topAction(s.x);\n   if(!was&&(name===\"xgLeft\"||name===\"xgRight\")&&pref(\"side\")!==false&&Math.abs(tr[0])>30)sideSwitch(name===\"xgLeft\"?\"right\":\"left\");}\n  if(state===4||state===5)delete st[name];\n })],\n \"gestureRecognizerShouldBegin:\":[\"B24@0:8@16\",(self,orig,g)=>safe(\"begin\",()=>{\n  const name=String(g.name()||\"\");if(!name.startsWith(\"xg\"))return true;\n  const v=g.view(),p=g.locationInView_(v),H=Number(device.height)||667;\n  // locationInView on system manager view is screen coords in portrait;\n  // widen top zone to whole status-bar area so top swipe actually begins.\n  if(name.startsWith(\"xgTop\"))return pref(\"cc\")!==false&&p[1]<72;\n  if(name===\"xgBottom\")return pref(\"home\")!==false&&p[1]>H-56;\n  if(name===\"xgLeft\"||name===\"xgRight\")return pref(\"side\")!==false;\n  return false;})===true],\n \"gestureRecognizer:shouldRecognizeSimultaneouslyWithGestureRecognizer:\":[\"B32@0:8@16@24\",(self,orig,a,b)=>true],\n});\nfunction layoutBar(){safe(\"bar layout\",()=>{if(!barWin)return;\n const show=enabled&&pref(\"homeBar\")===true;barWin.setHidden_(!show);if(!show)return;\n const W=Number(device.width)||375,H=Number(device.height)||667;\n barWin.setFrame_([0,0,W,H]);const bw=Math.min(160,W*0.42);\n barView.setFrame_([(W-bw)/2,H-12,bw,5]);barView.layer().setCornerRadius_(2.5);\n const op=pref(\"barOpacity\");barView.setAlpha_(typeof op===\"number\"?op/100:0.85);});}\nfunction buildBar(){safe(\"bar\",()=>{if(pref(\"homeBar\")!==true){layoutBar();return;}\n if(barWin){layoutBar();return;}\n const scene=app().windowSceneManager().embeddedDisplayWindowScene();if(!scene)return;\n const W=Number(device.width)||375,H=Number(device.height)||667;\n barWin=cls(\"SBFTouchPassThroughWindow\").alloc().call(\"initWithWindowScene:role:debugName:\",scene,null,\"XGestures Home Bar\");\n barWin.setFrame_([0,0,W,H]);barWin.setWindowLevel_(1500);\n barWin.setBackgroundColor_(cls(\"UIColor\").clearColor());barWin.setUserInteractionEnabled_(false);\n barView=cls(\"UIView\").alloc().initWithFrame_([0,0,140,5]);\n barView.setBackgroundColor_(cls(\"UIColor\").whiteColor());barView.setUserInteractionEnabled_(false);\n barWin.addSubview_(barView);whenGone(barWin,\"setHidden:\",1);layoutBar();});}\nfunction setup(on){enabled=!!on;st={};\n for(const g of recognizers)safe(\"enable\",()=>g.setEnabled_(enabled));\n if(!enabled){layoutBar();return;}\n safe(\"setup\",()=>{if(!target)target=Target.alloc().initWithFrame_([0,0,1,1]);\n  if(!recognizers.length){const manager=cls(\"_UISystemGestureManager\").sharedInstance();\n   for(const sc of cls(\"UIScreen\").screens())for(const name of[\"xgBottom\",\"xgTop\",\"xgTopEdge\",\"xgLeft\",\"xgRight\"]){\n    const g=cls(name===\"xgBottom\"||name===\"xgTop\"?\"UIPanGestureRecognizer\":\"UIScreenEdgePanGestureRecognizer\").alloc().initWithTarget_action_(target,\"xg_pan:\");\n    if(has(g,\"setEdges:\"))g.setEdges_(name===\"xgTopEdge\"?1:name===\"xgLeft\"?2:name===\"xgRight\"?8:0);\n    g.setName_(name);g.setDelegate_(target);g.setCancelsTouchesInView_(false);\n    g.setDelaysTouchesBegan_(false);g.setDelaysTouchesEnded_(false);\n    if(has(g,\"setAllowedTouchTypes:\"))g.setAllowedTouchTypes_([0]);\n    manager.addGestureRecognizer_toDisplayWithIdentity_(g,sc.displayIdentity());recognizers.push(g);}\n   log(\"XGestures 0.2.2: ready (\"+recognizers.length+\")\");}});\n buildBar();}\nafter(1,()=>setup(true));\nonSwitch(on=>setup(on));\nonPrefs(()=>{st={};setup(true);});\n"
+}
