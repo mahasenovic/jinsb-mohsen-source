@@ -1,0 +1,17 @@
+{
+ "name": "Mr Mohsen jinsb Source",
+ "description": "DuoBar with wider horizontal offset for iPhone SE 2020",
+ "packages": [
+  {
+   "id": "com.34306.duobar",
+   "name": "DuoBar (Mr Mohsen)",
+   "version": "2.0-beta.1-mohsen1",
+   "author": "34306 (offset range mod by Mr Mohsen)",
+   "description": "iPhone Duo 3-in-1 circular battery, Wi-Fi, cellular, and airplane mode indicator. Wider offset range.",
+   "section": "Status Bar",
+   "only": "bar",
+   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen1.json",
+   "sha256": "fcfbf1bbe7f77c71f08d5f1d0229e767d3a8df70e4445b6924be293b6bed136e"
+  }
+ ]
+}
