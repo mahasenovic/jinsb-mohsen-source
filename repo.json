@@ -1,38 +1,27 @@
 {
- "name": "Mr Mohsen jinsb Source",
- "description": "DuoBar, AirPodsBar and XGestures for iPhone SE 2020 by Mr Mohsen",
- "packages": [
-  {
-   "id": "com.34306.duobar",
-   "name": "DuoBar (Mr Mohsen)",
-   "version": "2.0-beta.1-mohsen15",
-   "author": "34306 (Mr Mohsen edition)",
-   "description": "iPhone Duo 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi/airplane/4G centre, four cellular dots, charging/low-power/low-battery colours, Duo animation, accent colours, optional background, wider offset range. Headphones icon is separate from Duo (left of the ring, system glyph not hidden, drawn fallback only when connected and no stock glyph visible; suppressed while AirPodsBar is visible to avoid duplicates). mohsen14 review fixes: centre setting now gates Wi-Fi/airplane/4G/hotspot together, hidden hotspot/network labels no longer leak into the centre, inactive Wi-Fi bands/cellular dots faded again while the inactive ring arc stays full-strength like the left side, Bluetooth detection no longer counts any connected device list or unnamed device, framework loading cached, periodic refresh no longer force-rebuilds the ring every 5 seconds, dashboard note prefs follow the jinsb spec (title only). mohsen15 SE-2020 size review: the 20pt status-bar height no longer caps the whole indicator (that cap plus the 88% drawing shrink made Overall/Percent sliders above ~100% do almost nothing on iPhone SE 2020, so the percent stayed ~4-5pt even at max); drawing now uses 96% of the frame, percent base font enlarged (92->118 units, wider top gap, taller label, fit-to-width floor raised so it cannot silently shrink tiny), centre 4G/hotspot rebalanced (152/176->128/150) so percent is the largest number, ring base rebalanced (26->22 units) for the larger frame, size capped at 32pt for the 375pt-wide SE screen with the frame allowed to extend below the 20pt bar (host clipping off, top/right still clamped on-screen). Suitable SE defaults: Overall 125, Percent 115, Ring 110; saved settings (e.g. 130/130/160) are preserved and now actually take effect.",
-   "section": "Status Bar",
-   "only": "bar",
-   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen15.json",
-   "sha256": "339d7a429ac905f61d70dc670255ab364b89f6dd3e302ebf71d08c02d4bad9f7"
-  },
-  {
-   "id": "com.mrmohsen.airpodsbar",
-   "name": "AirPodsBar (Mr Mohsen)",
-   "version": "0.1.3",
-   "author": "Mr Mohsen",
-   "description": "Separate status-bar tweak (not part of DuoBar): white AirPods-shaped icon with the headphone battery percent beside it. Shows only while Bluetooth headphones are connected; hides when Bluetooth is off/disconnected (Always Show is preview only). 0.1.3 percent fix: level now also read from BatteryCenter (BCBatteryDeviceController/percentCharge, the Batteries-widget source) and Bluetooth/headphone status-bar data entries, merged into the winning connection source; percent label can no longer render white-on-white (tint from visible carrier/time labels, black fallback, contrasting shadow, wider label, unique showHeadphonePercent pref key (screenshot geometry showed label width uncounted, i.e. a stale/colliding showPercent=false) and robust pref parsing). --% only if no source reports a level. Stock Bluetooth/headphone glyph hidden while visible, restored when hidden. Experimental on iOS 27.2.1 / iPhone SE 2020.",
-   "section": "Status Bar",
-   "only": "bar",
-   "file": "packages/com.mrmohsen.airpodsbar-0.1.3.json",
-   "sha256": "6a36552b730981270fe5732ca1c4c62cb64ab2f10a9b69ec6a5b32546883fadb"
-  },
-  {
-   "id": "com.mrmohsen.xgestures",
-   "name": "XGestures (Mr Mohsen)",
-   "version": "0.2.7",
-   "author": "Mr Mohsen",
-   "description": "iPhone X gestures SE 2020. 0.2.7: CC presented after finger lift + cover-sheet dismissed first (video showed CC rising from bottom colliding with notifications); switcher multi-route (coordinator is documented no-op in research, so SBSwitcherController/scene routes + double-press, retried on finger lift). Action emulation only, experimental iOS 27.2.1.",
-   "section": "Gestures",
-   "file": "packages/com.mrmohsen.xgestures-0.2.7.json",
-   "sha256": "796f69e70fdfec281a66c0642f44ea578728c4dc1ece82b061cc5882efc81569"
-  }
- ]
-}
+    "name": "Mr Mohsen jinsb Source",
+    "description": "DuoBar, AirPodsBar for iPhone SE 2020 by Mr Mohsen",
+    "packages": [
+        {
+            "id": "com.34306.duobar",
+            "name": "DuoBar (Mr Mohsen)",
+            "version": "2.0-beta.1-mohsen15",
+            "author": "34306 (Mr Mohsen edition)",
+            "description": "iPhone Duo 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi/airplane/4G centre, four cellular dots, charging/low-power/low-battery colours, Duo animation, accent colours, optional background, wider offset range. Headphones icon is separate from Duo (left of the ring, system glyph not hidden, drawn fallback only when connected and no stock glyph visible; suppressed while AirPodsBar is visible to avoid duplicates). mohsen14 review fixes: centre setting now gates Wi-Fi/airplane/4G/hotspot together, hidden hotspot/network labels no longer leak into the centre, inactive Wi-Fi bands/cellular dots faded again while the inactive ring arc stays full-strength like the left side, Bluetooth detection no longer counts any connected device list or unnamed device, framework loading cached, periodic refresh no longer force-rebuilds the ring every 5 seconds, dashboard note prefs follow the jinsb spec (title only). mohsen15 SE-2020 size review: the 20pt status-bar height no longer caps the whole indicator (that cap plus the 88% drawing shrink made Overall/Percent sliders above ~100% do almost nothing on iPhone SE 2020, so the percent stayed ~4-5pt even at max); drawing now uses 96% of the frame, percent base font enlarged (92->118 units, wider top gap, taller label, fit-to-width floor raised so it cannot silently shrink tiny), centre 4G/hotspot rebalanced (152/176->128/150) so percent is the largest number, ring base rebalanced (26->22 units) for the larger frame, size capped at 32pt for the 375pt-wide SE screen with the frame allowed to extend below the 20pt bar (host clipping off, top/right still clamped on-screen). Suitable SE defaults: Overall 125, Percent 115, Ring 110; saved settings (e.g. 130/130/160) are preserved and now actually take effect.",
+            "section": "Status Bar",
+            "only": "bar",
+            "file": "packages/com.34306.duobar-2.0-beta.1-mohsen15.json",
+            "sha256": "339d7a429ac905f61d70dc670255ab364b89f6dd3e302ebf71d08c02d4bad9f7"
+        },
+        {
+            "id": "com.mrmohsen.airpodsbar",
+            "name": "AirPodsBar (Mr Mohsen)",
+            "version": "0.1.3",
+            "author": "Mr Mohsen",
+            "description": "Separate status-bar tweak (not part of DuoBar): white AirPods-shaped icon with the headphone battery percent beside it. Shows only while Bluetooth headphones are connected; hides when Bluetooth is off/disconnected (Always Show is preview only). 0.1.3 percent fix: level now also read from BatteryCenter (BCBatteryDeviceController/percentCharge, the Batteries-widget source) and Bluetooth/headphone status-bar data entries, merged into the winning connection source; percent label can no longer render white-on-white (tint from visible carrier/time labels, black fallback, contrasting shadow, wider label, unique showHeadphonePercent pref key (screenshot geometry showed label width uncounted, i.e. a stale/colliding showPercent=false) and robust pref parsing). --% only if no source reports a level. Stock Bluetooth/headphone glyph hidden while visible, restored when hidden. Experimental on iOS 27.2.1 / iPhone SE 2020.",
+            "section": "Status Bar",
+            "only": "bar",
+            "file": "packages/com.mrmohsen.airpodsbar-0.1.3.json",
+            "sha256": "6a36552b730981270fe5732ca1c4c62cb64ab2f10a9b69ec6a5b32546883fadb"
+        }
+    ]}
