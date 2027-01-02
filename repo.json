@@ -5,13 +5,13 @@
   {
    "id": "com.34306.duobar",
    "name": "DuoBar (Mr Mohsen)",
-   "version": "2.0-beta.1-mohsen9",
+   "version": "2.0-beta.1-mohsen10",
    "author": "34306 (Mr Mohsen edition)",
-   "description": "iPhone Duo exact 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi centre, four cellular dots in the bottom gap, airplane mode, compact 5G/LTE label when Wi-Fi is off, Personal Hotspot indicator, charging/low-power/low-battery colours. Mr Mohsen edition adds Duo-style animation (spring fold-in entrance, animated battery arc, fading Wi-Fi bands and cellular dots, charging pulse) plus fixed accent colours (string/index-safe choice prefs, accent colours the whole indicator) and a visible inactive arc on white backgrounds, optional background and wider offset range. Defaults match the Duo original. mohsen9: percent clipped fix v2 — frame capped to status-bar host height, drawing inset 12% with centre shifted down, percent label lower/larger fully inside frame. AirPods/headphones Duo-style: centre glyph replaces Wi-Fi while connected (Duo reference: centre transitions Network->AirPods->Network), replacing invisible top-left badge; extra detection via SBMediaController/BluetoothManager alloc.",
+   "description": "iPhone Duo exact 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi centre, four cellular dots in the bottom gap, airplane mode, compact 5G/LTE label when Wi-Fi is off, Personal Hotspot indicator, charging/low-power/low-battery colours. Mr Mohsen edition adds Duo-style animation (spring fold-in entrance, animated battery arc, fading Wi-Fi bands and cellular dots, charging pulse) plus fixed accent colours (string/index-safe choice prefs, accent colours the whole indicator) and a visible inactive arc on white backgrounds, optional background and wider offset range. Defaults match the Duo original. mohsen9 percent fix kept; mohsen10 Bluetooth detection rebuilt from scratch via introspection (status-bar data + BluetoothManager method/ivar scan, setAudioConnected hook, Indicator glyph views), no guessed selectors. mohsen9: percent clipped fix v2 — frame capped to status-bar host height, drawing inset 12% with centre shifted down, percent label lower/larger fully inside frame. AirPods/headphones Duo-style: centre glyph replaces Wi-Fi while connected (Duo reference: centre transitions Network->AirPods->Network), replacing invisible top-left badge; extra detection via SBMediaController/BluetoothManager alloc.",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen9.json",
-   "sha256": "eb74bf511bab30e8581b589b297aa1e9ecb66838ddd43db9a3afe9561619e260"
+   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen10.json",
+   "sha256": "01a3c7d1222348aefb4f47449cf27a0b400fde7399d5b6ebeca5485726f95e8d"
   },
   {
    "id": "com.mrmohsen.xgestures",
