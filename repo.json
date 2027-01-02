@@ -5,13 +5,13 @@
   {
    "id": "com.34306.duobar",
    "name": "DuoBar (Mr Mohsen)",
-   "version": "2.0-beta.1-mohsen6",
+   "version": "2.0-beta.1-mohsen7",
    "author": "34306 (Mr Mohsen edition)",
-   "description": "iPhone Duo exact 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi centre, four cellular dots in the bottom gap, airplane mode, compact 5G/LTE label when Wi-Fi is off, Personal Hotspot indicator, charging/low-power/low-battery colours. Mr Mohsen edition adds Duo-style animation (spring fold-in entrance, animated battery arc, fading Wi-Fi bands and cellular dots, charging pulse) plus fixed accent colours (string/index-safe choice prefs, accent colours the whole indicator) and a visible inactive arc on white backgrounds, optional background and wider offset range. Defaults match the Duo original. mohsen6: Bluetooth headphones badge at top-left of the ring when headphones are connected (detected via status-bar data, stock glyph classes, and audio route; toggleable), on top of mohsen5 background/right-arc fixes.",
+   "description": "iPhone Duo exact 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi centre, four cellular dots in the bottom gap, airplane mode, compact 5G/LTE label when Wi-Fi is off, Personal Hotspot indicator, charging/low-power/low-battery colours. Mr Mohsen edition adds Duo-style animation (spring fold-in entrance, animated battery arc, fading Wi-Fi bands and cellular dots, charging pulse) plus fixed accent colours (string/index-safe choice prefs, accent colours the whole indicator) and a visible inactive arc on white backgrounds, optional background and wider offset range. Defaults match the Duo original. mohsen7: Bluetooth headphones badge fixed — mohsen6 detection relied on guessed status-bar entry names and AVAudioSession without loading its framework into SpringBoard, and the badge sat on the ring line at the same colour so it was invisible. Now loads BluetoothManager/AVFoundation/MediaPlayer, checks BluetoothManager audioConnected + connected audio devices (major/minor class, Apple audio, headset support), AVAudioSession outputs/inputs/availableInputs, MPAVRoutingController picked route, stock glyph class/accessibility label; badge is larger, outside the ring top-left, with a contrasting halo. Diagnostic log line \"DuoBar BT ...\" on state change.",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen6.json",
-   "sha256": "5b748d1ec8ba3b30d4746ab19d3c635e7e1556fdc5d5688a7b48d53a241ad4b0"
+   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen7.json",
+   "sha256": "26cdc8d47634835398df4e5a82a9f55e296a9af8db08411dfed10faedceab04c"
   },
   {
    "id": "com.mrmohsen.xgestures",
