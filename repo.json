@@ -5,13 +5,13 @@
   {
    "id": "com.34306.duobar",
    "name": "DuoBar (Mr Mohsen)",
-   "version": "2.0-beta.1-mohsen14",
+   "version": "2.0-beta.1-mohsen15",
    "author": "34306 (Mr Mohsen edition)",
-   "description": "iPhone Duo 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi/airplane/4G centre, four cellular dots, charging/low-power/low-battery colours, Duo animation, accent colours, optional background, wider offset range. Headphones icon is separate from Duo (left of the ring, system glyph not hidden, drawn fallback only when connected and no stock glyph visible; suppressed while AirPodsBar is visible to avoid duplicates). mohsen14 review fixes: centre setting now gates Wi-Fi/airplane/4G/hotspot together, hidden hotspot/network labels no longer leak into the centre, inactive Wi-Fi bands/cellular dots faded again while the inactive ring arc stays full-strength like the left side, Bluetooth detection no longer counts any connected device list or unnamed device, framework loading cached, periodic refresh no longer force-rebuilds the ring every 5 seconds, dashboard note prefs follow the jinsb spec (title only).",
+   "description": "iPhone Duo 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi/airplane/4G centre, four cellular dots, charging/low-power/low-battery colours, Duo animation, accent colours, optional background, wider offset range. Headphones icon is separate from Duo (left of the ring, system glyph not hidden, drawn fallback only when connected and no stock glyph visible; suppressed while AirPodsBar is visible to avoid duplicates). mohsen14 review fixes: centre setting now gates Wi-Fi/airplane/4G/hotspot together, hidden hotspot/network labels no longer leak into the centre, inactive Wi-Fi bands/cellular dots faded again while the inactive ring arc stays full-strength like the left side, Bluetooth detection no longer counts any connected device list or unnamed device, framework loading cached, periodic refresh no longer force-rebuilds the ring every 5 seconds, dashboard note prefs follow the jinsb spec (title only). mohsen15 SE-2020 size review: the 20pt status-bar height no longer caps the whole indicator (that cap plus the 88% drawing shrink made Overall/Percent sliders above ~100% do almost nothing on iPhone SE 2020, so the percent stayed ~4-5pt even at max); drawing now uses 96% of the frame, percent base font enlarged (92->118 units, wider top gap, taller label, fit-to-width floor raised so it cannot silently shrink tiny), centre 4G/hotspot rebalanced (152/176->128/150) so percent is the largest number, ring base rebalanced (26->22 units) for the larger frame, size capped at 32pt for the 375pt-wide SE screen with the frame allowed to extend below the 20pt bar (host clipping off, top/right still clamped on-screen). Suitable SE defaults: Overall 125, Percent 115, Ring 110; saved settings (e.g. 130/130/160) are preserved and now actually take effect.",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen14.json",
-   "sha256": "c04c2e4a089c81445cb049a030753af0adeabd19c0ed9914702b8c92d0839cbc"
+   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen15.json",
+   "sha256": "339d7a429ac905f61d70dc670255ab364b89f6dd3e302ebf71d08c02d4bad9f7"
   },
   {
    "id": "com.mrmohsen.airpodsbar",
