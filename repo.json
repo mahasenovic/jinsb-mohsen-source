@@ -16,13 +16,13 @@
   {
    "id": "com.mrmohsen.airpodsbar",
    "name": "AirPodsBar (Mr Mohsen)",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "author": "Mr Mohsen",
-   "description": "Separate status-bar tweak (not part of DuoBar): AirPods-shaped icon with the headphone battery percent beside it. Shows only while Bluetooth headphones are connected and hides when Bluetooth is off/disconnected. Percent is read from the connected Bluetooth device (batteryLevel/accessoryInfo; lower bud when left/right differ); --% if the device reports no level. Default Horizontal Offset -42 sits it left of DuoBar; set 0 to put it at the right edge without DuoBar. Always Show is a preview/positioning option. Experimental on iOS 27.2.1 / iPhone SE 2020, untested on device; log line AirPodsBar connected/none shows the source found.",
+   "description": "Separate status-bar tweak (not part of DuoBar): White AirPods-shaped icon (new bud design with grey outline so it stays visible on light backgrounds) with the headphone battery percent beside it. Shows only while Bluetooth headphones are connected and hides when Bluetooth is off/disconnected. Percent is read from the connected Bluetooth device (batteryLevel/accessoryInfo; lower bud when left/right differ); --% if the device reports no level. Default Horizontal Offset -42 sits it left of DuoBar; set 0 to put it at the right edge without DuoBar. Always Show is a preview/positioning option. Experimental on iOS 27.2.1 / iPhone SE 2020, untested on device; log line AirPodsBar connected/none shows the source found.",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.mrmohsen.airpodsbar-0.1.0.json",
-   "sha256": "f214bd0933ad29cb0627485555902e309563b56e7764d5efb382b11c47e47ade"
+   "file": "packages/com.mrmohsen.airpodsbar-0.1.1.json",
+   "sha256": "2f57e729498c3a7872f92022ec7598e9ce6d1c1b90a255e632d8eaa7a79ee3d2"
   },
   {
    "id": "com.mrmohsen.xgestures",
