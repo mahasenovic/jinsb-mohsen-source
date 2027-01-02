@@ -16,13 +16,13 @@
   {
    "id": "com.mrmohsen.airpodsbar",
    "name": "AirPodsBar (Mr Mohsen)",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "author": "Mr Mohsen",
-   "description": "Separate status-bar tweak (not part of DuoBar): white AirPods-shaped icon with the headphone battery percent beside it. Shows only while Bluetooth headphones are connected; hides when Bluetooth is off/disconnected (Always Show is preview only). Percent read from the connected Bluetooth device; --% if none reported. Stock Bluetooth/headphone glyph is hidden while AirPodsBar is visible and restored when it hides, so there is no duplicate icon. 0.1.2 review fixes: accessoryInfo arrays scanned, duplicate manager objects de-duplicated, tint no longer picked from hidden views or DuoBar's own label, periodic refresh no longer force-rebuilds every 3 seconds, settings grouped with dashboard notes. Experimental on iOS 27.2.1 / iPhone SE 2020, untested on device.",
+   "description": "Separate status-bar tweak (not part of DuoBar): white AirPods-shaped icon with the headphone battery percent beside it. Shows only while Bluetooth headphones are connected; hides when Bluetooth is off/disconnected (Always Show is preview only). 0.1.3 percent fix: level now also read from BatteryCenter (BCBatteryDeviceController/percentCharge, the Batteries-widget source) and Bluetooth/headphone status-bar data entries, merged into the winning connection source; percent label can no longer render white-on-white (tint from visible carrier/time labels, black fallback, contrasting shadow, wider label, unique showHeadphonePercent pref key (screenshot geometry showed label width uncounted, i.e. a stale/colliding showPercent=false) and robust pref parsing). --% only if no source reports a level. Stock Bluetooth/headphone glyph hidden while visible, restored when hidden. Experimental on iOS 27.2.1 / iPhone SE 2020.",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.mrmohsen.airpodsbar-0.1.2.json",
-   "sha256": "a0fc56b48aefe075d545049e841dc486d594718c566c1da5b438570871ebcfe6"
+   "file": "packages/com.mrmohsen.airpodsbar-0.1.3.json",
+   "sha256": "6a36552b730981270fe5732ca1c4c62cb64ab2f10a9b69ec6a5b32546883fadb"
   },
   {
    "id": "com.mrmohsen.xgestures",
