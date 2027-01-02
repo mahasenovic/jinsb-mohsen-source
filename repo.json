@@ -5,24 +5,24 @@
   {
    "id": "com.34306.duobar",
    "name": "DuoBar (Mr Mohsen)",
-   "version": "2.0-beta.1-mohsen13",
+   "version": "2.0-beta.1-mohsen14",
    "author": "34306 (Mr Mohsen edition)",
-   "description": "iPhone Duo exact 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi centre, four cellular dots in the bottom gap, airplane mode, compact 5G/LTE label when Wi-Fi is off, Personal Hotspot indicator, charging/low-power/low-battery colours. Mr Mohsen edition adds Duo-style animation (spring fold-in entrance, animated battery arc, fading Wi-Fi bands and cellular dots, charging pulse) plus fixed accent colours (string/index-safe choice prefs, accent colours the whole indicator) and a visible inactive arc on white backgrounds, optional background and wider offset range. Defaults match the Duo original. mohsen9 percent fix kept; mohsen12 (studied 34306/DuoBar native tweak: centre is Wi-Fi/airplane only, no Bluetooth in Duo, known glyphs exclude Bluetooth): headphones icon is SEPARATE from Duo, left of the ring, never in the centre and not always-on. Stock headphones glyph is no longer hidden (system shows/hides it; nudged left if ring covers it); drawn separate fallback glyph only when detection says connected and no stock glyph visible. Centre restored to Wi-Fi/airplane/enlarged 4G label (152 units, fit-to-width) regardless of Bluetooth setting, fixing tiny 4G. Tree presence no longer counts as connected. mohsen9: percent clipped fix v2 — frame capped to status-bar host height, drawing inset 12% with centre shifted down, percent label lower/larger fully inside frame. AirPods/headphones Duo-style: centre glyph replaces Wi-Fi while connected (Duo reference: centre transitions Network->AirPods->Network), replacing invisible top-left badge; extra detection via SBMediaController/BluetoothManager alloc. mohsen13 dashboard: settings reorganized into clear sections (Position & Size, Appearance, Battery, Indicators, Animation) using note headers; all setting keys/defaults preserved so existing values carry over.",
+   "description": "iPhone Duo 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi/airplane/4G centre, four cellular dots, charging/low-power/low-battery colours, Duo animation, accent colours, optional background, wider offset range. Headphones icon is separate from Duo (left of the ring, system glyph not hidden, drawn fallback only when connected and no stock glyph visible; suppressed while AirPodsBar is visible to avoid duplicates). mohsen14 review fixes: centre setting now gates Wi-Fi/airplane/4G/hotspot together, hidden hotspot/network labels no longer leak into the centre, inactive Wi-Fi bands/cellular dots faded again while the inactive ring arc stays full-strength like the left side, Bluetooth detection no longer counts any connected device list or unnamed device, framework loading cached, periodic refresh no longer force-rebuilds the ring every 5 seconds, dashboard note prefs follow the jinsb spec (title only).",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen13.json",
-   "sha256": "32b0dca7f860236587972a06fd4f454c11420be54a88d78041060966d7465eb9"
+   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen14.json",
+   "sha256": "c04c2e4a089c81445cb049a030753af0adeabd19c0ed9914702b8c92d0839cbc"
   },
   {
    "id": "com.mrmohsen.airpodsbar",
    "name": "AirPodsBar (Mr Mohsen)",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "author": "Mr Mohsen",
-   "description": "Separate status-bar tweak (not part of DuoBar): White AirPods-shaped icon (new bud design with grey outline so it stays visible on light backgrounds) with the headphone battery percent beside it. Shows only while Bluetooth headphones are connected and hides when Bluetooth is off/disconnected. Percent is read from the connected Bluetooth device (batteryLevel/accessoryInfo; lower bud when left/right differ); --% if the device reports no level. Default Horizontal Offset -42 sits it left of DuoBar; set 0 to put it at the right edge without DuoBar. Always Show is a preview/positioning option. Experimental on iOS 27.2.1 / iPhone SE 2020, untested on device; log line AirPodsBar connected/none shows the source found.",
+   "description": "Separate status-bar tweak (not part of DuoBar): white AirPods-shaped icon with the headphone battery percent beside it. Shows only while Bluetooth headphones are connected; hides when Bluetooth is off/disconnected (Always Show is preview only). Percent read from the connected Bluetooth device; --% if none reported. Stock Bluetooth/headphone glyph is hidden while AirPodsBar is visible and restored when it hides, so there is no duplicate icon. 0.1.2 review fixes: accessoryInfo arrays scanned, duplicate manager objects de-duplicated, tint no longer picked from hidden views or DuoBar's own label, periodic refresh no longer force-rebuilds every 3 seconds, settings grouped with dashboard notes. Experimental on iOS 27.2.1 / iPhone SE 2020, untested on device.",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.mrmohsen.airpodsbar-0.1.1.json",
-   "sha256": "2f57e729498c3a7872f92022ec7598e9ce6d1c1b90a255e632d8eaa7a79ee3d2"
+   "file": "packages/com.mrmohsen.airpodsbar-0.1.2.json",
+   "sha256": "a0fc56b48aefe075d545049e841dc486d594718c566c1da5b438570871ebcfe6"
   },
   {
    "id": "com.mrmohsen.xgestures",
