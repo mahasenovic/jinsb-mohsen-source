@@ -5,13 +5,13 @@
   {
    "id": "com.34306.duobar",
    "name": "DuoBar (Mr Mohsen)",
-   "version": "2.0-beta.1-mohsen7",
+   "version": "2.0-beta.1-mohsen8",
    "author": "34306 (Mr Mohsen edition)",
-   "description": "iPhone Duo exact 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi centre, four cellular dots in the bottom gap, airplane mode, compact 5G/LTE label when Wi-Fi is off, Personal Hotspot indicator, charging/low-power/low-battery colours. Mr Mohsen edition adds Duo-style animation (spring fold-in entrance, animated battery arc, fading Wi-Fi bands and cellular dots, charging pulse) plus fixed accent colours (string/index-safe choice prefs, accent colours the whole indicator) and a visible inactive arc on white backgrounds, optional background and wider offset range. Defaults match the Duo original. mohsen7: Bluetooth headphones badge fixed — mohsen6 detection relied on guessed status-bar entry names and AVAudioSession without loading its framework into SpringBoard, and the badge sat on the ring line at the same colour so it was invisible. Now loads BluetoothManager/AVFoundation/MediaPlayer, checks BluetoothManager audioConnected + connected audio devices (major/minor class, Apple audio, headset support), AVAudioSession outputs/inputs/availableInputs, MPAVRoutingController picked route, stock glyph class/accessibility label; badge is larger, outside the ring top-left, with a contrasting halo. Diagnostic log line \"DuoBar BT ...\" on state change.",
+   "description": "iPhone Duo exact 3-in-1 circular indicator: battery arc with percentage at top, Wi-Fi centre, four cellular dots in the bottom gap, airplane mode, compact 5G/LTE label when Wi-Fi is off, Personal Hotspot indicator, charging/low-power/low-battery colours. Mr Mohsen edition adds Duo-style animation (spring fold-in entrance, animated battery arc, fading Wi-Fi bands and cellular dots, charging pulse) plus fixed accent colours (string/index-safe choice prefs, accent colours the whole indicator) and a visible inactive arc on white backgrounds, optional background and wider offset range. Defaults match the Duo original. mohsen8: battery percent clipped fix — duo frame clamped fully inside the status-bar host (offset 160 + scale 125 pushed it past the right/top edge), percent label moved inside the ring gap with length-aware font, wider top gap with % sign, fit-to-width. Bluetooth badge still not showing on mohsen7: badge enlarged and kept fully inside bounds; detection adds stock bluetooth/headphone status-bar item views anywhere in SpringBoard, SBBluetoothController, pairedDevices fallback, any audio-major-class connected device; diagnostic log now lists bmDevs, each device name/connected/audio, and AV port types so a log screenshot identifies the failing route.",
    "section": "Status Bar",
    "only": "bar",
-   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen7.json",
-   "sha256": "26cdc8d47634835398df4e5a82a9f55e296a9af8db08411dfed10faedceab04c"
+   "file": "packages/com.34306.duobar-2.0-beta.1-mohsen8.json",
+   "sha256": "c4504691865fee23cd9bdcdb760f38f0bf4d6bc35eb58329aa8638beba22744a"
   },
   {
    "id": "com.mrmohsen.xgestures",
